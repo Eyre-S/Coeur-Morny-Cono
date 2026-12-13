@@ -7,6 +7,7 @@ import com.pengrad.telegrambot.request.{BaseRequest, GetChatMember}
 import com.pengrad.telegrambot.response.BaseResponse
 
 import scala.annotation.targetName
+import scala.collection.mutable.ListBuffer
 
 object TelegramExtensions {
 	
@@ -66,13 +67,44 @@ object TelegramExtensions {
 		
 	}}
 	
-	object Message { extension (self: Message) {
+	object Message {
 		
-		def entitiesSafe: List[MessageEntity] =
-			if self.entities == null then Nil else
-				self.entities.toList
+		type EntityAndText = (entity: MessageEntity, text: String)
 		
-	}}
+		extension (self: Message) {
+			
+			def textSafe: String = {
+				if self.text != null then
+					self.text
+				else if self.caption != null then
+					self.caption
+				else ""
+			}
+			
+			def entitiesSafe: List[MessageEntity] = {
+				if self.text != null then
+					if self.entities != null then self.entities.toList else Nil
+				else if self.caption != null then
+					if self.captionEntities != null then self.captionEntities.toList else Nil
+				else Nil
+			}
+			
+			def getRelatedTextsOf (entityType: MessageEntity.Type): List[EntityAndText] = {
+				val buffer = ListBuffer[EntityAndText]()
+				val entities = self.entitiesSafe
+				val text = self.textSafe
+				for (entity <- entities) if (entity.`type` == entityType) {
+					//noinspection ScalaUnnecessaryParentheses
+					buffer += ((
+						entity,
+						text.substring(entity.offset, entity.offset + entity.length)
+					))
+				}
+				buffer.toList
+			}
+			
+		}
+	}
 	
 	object Update { extension (self: Update) {
 		
@@ -87,5 +119,11 @@ object TelegramExtensions {
 	class LimboChat (val _id: Long) extends Chat() {
 		override val id: java.lang.Long = _id
 	}
- 
+	class LimboMessage (
+		override val text: String = null,
+		override val entities: Array[MessageEntity] = null,
+		override val caption: String = null,
+		override val captionEntities: Array[MessageEntity] = null
+	) extends Message
+	
 }
