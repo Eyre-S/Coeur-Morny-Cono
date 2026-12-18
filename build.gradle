@@ -150,6 +150,7 @@ tasks.withType(ScalaCompile).configureEach {
 	options.encoding = proj_file_encoding.name()
 	
 	scalaCompileOptions.additionalParameters.add "-language:postfixOps"
+	scalaCompileOptions.additionalParameters.add "-feature"
 	scalaCompileOptions.additionalParameters.addAll ("-Xmax-inlines", "256")
 	
 }

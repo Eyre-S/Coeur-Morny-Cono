@@ -112,7 +112,7 @@ class Scheduler {
 										case next: EpochMillis =>
 											routine.currentScheduledTimeMillis = Some(next)
 											schedule(routine)
-										case _ =>
+										case null =>
 								case _ =>
 						}
 						
