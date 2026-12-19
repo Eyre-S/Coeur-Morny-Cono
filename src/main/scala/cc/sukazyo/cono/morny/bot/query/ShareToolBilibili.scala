@@ -8,6 +8,8 @@ import scala.language.postfixOps
 
 class ShareToolBilibili extends ITelegramQuery {
 	
+	val name = "[Bilibili] av/BV reformat"
+	
 	private val ID_PREFIX_BILI_AV = "[morny/share/bili/av]"
 	private val ID_PREFIX_BILI_BV = "[morny/share/bili/bv]"
 	private val SHARE_FORMAT_HTML = "<a href='%s'>%s</a>"

@@ -11,6 +11,8 @@ import com.pengrad.telegrambot.model.request.{InlineQueryResultPhoto, ParseMode}
 
 class ShareToolSocialContent extends ITelegramQuery {
 	
+	val name = "Generic Social Content"
+	
 	override def query (event: Update): List[InlineQueryUnit[?]] | Null = {
 		
 		val query = event.inlineQuery.query

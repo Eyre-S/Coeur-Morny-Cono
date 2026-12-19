@@ -83,10 +83,20 @@ class MornyReport (using coeur: MornyCoeur) {
 							   | - <i>current listener</i>: <code>${evListenerErr.currentListener}</code>
 							   | - <i>current subevent</i>: <code>${evListenerErr.currentSubevent}</code>""".stripMargin
 					case evQueryErr: MornyQueries.QueryListenerFailed =>
-						buffer +=
+						var text: String = ""
+						text +=
 							s"""Query Context:
 							   | - <i>running sub-query</i>: <code>${evQueryErr.queryListener.getClass.getName}</code>"""
 								.stripMargin
+						evQueryErr match
+							case evReportedErr: MornyQueries.QueryListenerReportedError =>
+								text +=
+									s"""
+									   | - <i>query result id</i>: <code>${evReportedErr.queryResultId}</code>
+									   | - <i>query result name</i>: <code>${evReportedErr.queryResultName}</code>"""
+										.stripMargin
+							case _ =>
+						buffer += text
 				}
 				eventErr.context.consume[InputCommand](command => {
 					buffer += // language=html

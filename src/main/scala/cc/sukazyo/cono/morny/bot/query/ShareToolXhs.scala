@@ -8,6 +8,8 @@ class ShareToolXhs extends ITelegramQuery {
 	private val TITLE = "[Xiaohongshu] Note"
 	private val ID = "[morny/share/xhs/link]"
 	
+	val name: String = TITLE
+	
 	override def query (event: Update): List[InlineQueryUnit[?]] | Null = {
 		import event.inlineQuery
 		

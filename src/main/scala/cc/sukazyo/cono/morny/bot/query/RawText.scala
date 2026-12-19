@@ -10,6 +10,8 @@ class RawText extends ITelegramQuery {
 	private val ID_PREFIX = "[morny/r/text]"
 	private val TITLE = "Raw Text"
 	
+	val name: String = TITLE
+	
 	override def query (event: Update): List[InlineQueryUnit[?]] | Null = {
 		
 		if (event.inlineQuery.query == null || (event.inlineQuery.query isBlank)) return null

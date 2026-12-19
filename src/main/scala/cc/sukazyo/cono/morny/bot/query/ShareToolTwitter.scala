@@ -8,6 +8,7 @@ import com.pengrad.telegrambot.model.request.InlineQueryResultArticle
 import scala.language.postfixOps
 
 class ShareToolTwitter extends ITelegramQuery {
+	val name = "[Twitter/X] url reformat"
 	
 	private val TITLE_VX = "[Twitter/X][VxTwitter]"
 	private val ID_PREFIX_VX = "[morny/share/twitter/vx_url]"

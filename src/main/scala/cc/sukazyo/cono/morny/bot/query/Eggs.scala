@@ -7,6 +7,8 @@ import com.pengrad.telegrambot.model.request.InlineQueryResultCachedSticker
 
 class Eggs extends ITelegramQuery {
 	
+	val name = "egg"
+	
 	private val ID_PREFIX = "[morny/info/me]"
 	
 	private def setSticker (stickerId: String): List[InlineQueryUnit[?]] = {
